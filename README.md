@@ -46,6 +46,27 @@ Avocado_Grading/
 
 ---
 
+## 1B. Full Raw Dataset Download (7.7 GB, All 200 Fruits / 204,768 PNGs)
+
+Because GitHub git history cannot store 7.7 GB of raw images, the `Malwatte_01/` folder in this repository contains 4 representative sample spots, while the **complete raw dataset** (all 200 fruits × 4 sides = 800 spots, 204,768 PNG frames) is hosted in the [**v1.0-dataset GitHub Release**](https://github.com/maduperera/Avocado_Grading/releases/tag/v1.0-dataset) as 7 `.zip` archives (< 1.6 GB each):
+
+| Archive | Contents | Size |
+| :--- | :--- | :---: |
+| `Malwatte_01_Mature_Side1_Side2.zip` | Mature fruits 1–100 (Sides 1 & 2) | 1.5 GB |
+| `Malwatte_01_Mature_Side3.zip` | Mature fruits 1–100 (Side 3) | 906 MB |
+| `Malwatte_01_Mature_Side4.zip` | Mature fruits 1–100 (Side 4) | 931 MB |
+| `Malwatte_01_Immature_Side1.zip` | Immature fruits 1–100 (Side 1) | 1.0 GB |
+| `Malwatte_01_Immature_Side2.zip` | Immature fruits 1–100 (Side 2) | 1.0 GB |
+| `Malwatte_01_Immature_Side3.zip` | Immature fruits 1–100 (Side 3) | 1.0 GB |
+| `Malwatte_01_Immature_Side4.zip` | Immature fruits 1–100 (Side 4) | 1.0 GB |
+
+To download and reconstruct the full `Malwatte_01/` directory in one step:
+```bash
+gh release download v1.0-dataset --repo maduperera/Avocado_Grading -p "*.zip"
+for z in Malwatte_01_*.zip; do unzip -q -o "$z"; done
+```
+---
+
 ## 2. Optical Setup & Preprocessing Pipeline
 
 1. **Dark Subtraction & White-Reference Calibration (`m01_extract_cal.py`):**
